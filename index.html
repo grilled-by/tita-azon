@@ -90,7 +90,7 @@ h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:.6rem}
 .about{scroll-margin-top:0}
 /* about + brand */
 .about{background:var(--surface)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:3rem;align-items:start}
+.cols>div{max-width:40rem}
 .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
 .sw{aspect-ratio:1/1.5;border-radius:.4rem;padding:.5rem;display:flex;align-items:flex-end;font-size:.72rem;font-weight:700;line-height:1.2;border:1px solid var(--line)}
 .type{margin-top:1.5rem;padding:1.2rem;border:1px solid var(--line);border-radius:.4rem}
@@ -185,19 +185,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
       <p>Tita Azon’s is a neighborhood grill in Lipa City. We marinate in-house every morning, burn real charcoal, and turn each stick by hand. No shortcuts, just smoke, salt and time.</p>
       <p>Dine in, take out, or order a tray for the family party.</p>
     </div>
-    <div aria-label="Brand palette and type">
-      <div class="swatches">
-        <div class="sw" style="background:#2A2320;color:#ECE9E4">Coal<br>#2A2320</div>
-        <div class="sw" style="background:#E4531C;color:#1D1816">Ember<br>#E4531C</div>
-        <div class="sw" style="background:#B3261E;color:#fff">Chili<br>#B3261E</div>
-        <div class="sw" style="background:#2E5E3B;color:#fff">Banana leaf<br>#2E5E3B</div>
-        <div class="sw" style="background:#ECE9E4;color:#2A2320">Ash<br>#ECE9E4</div>
-      </div>
-      <div class="type">
-        <div class="d">Alfa Slab One</div>
-        <div>Headlines and the wordmark. Body text in DM Sans, plain and easy to read at the counter or on a phone.</div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -205,7 +192,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   <div class="wrap">
     <h2>Come hungry</h2>
     <div class="facts">
-      <div><h3>Where</h3><p>Lipa City, Batangas<br>Add your street address here</p></div>
+      <div><h3>Where</h3><p>780 L.P. Leviste, Inosloban<br>Lipa City, Batangas</p></div>
       <div><h3>Hours</h3><p>Daily, 4 PM to 11 PM<br>Update with your real hours</p></div>
       <div><h3>Order</h3><p>Call or message us<br>0900 000 0000</p></div>
     </div>
