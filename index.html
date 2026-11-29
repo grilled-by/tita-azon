@@ -318,12 +318,19 @@ $("copy").addEventListener("click",function(){
   try{navigator.clipboard.writeText(t).then(function(){$("msg").textContent="Order copied. Paste it in Messenger or a text."},function(){$("msg").textContent="Could not copy. Please use Send by text."})}
   catch(err){$("msg").textContent="Could not copy. Please use Send by text."}
 });
+function openMessenger(){
+  var ua=navigator.userAgent,url=MESSENGER;
+  if(/Android/i.test(ua)){
+    window.location.href="intent://"+url.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.facebook.orca;S.browser_fallback_url="+encodeURIComponent(url)+";end";
+  }else{window.location.href=url}
+}
 $("msgr").addEventListener("click",function(){
   if(!Object.keys(cart).length){$("msg").textContent="Add at least one item first.";return}
   var t=orderText();
-  window.open(MESSENGER,"_blank","noopener");
-  try{navigator.clipboard.writeText(t).then(function(){$("msg").textContent="Order copied. Paste it in the group chat and press send."},function(){$("msg").textContent="Messenger opened. Use Copy order, then paste it in the chat."})}
-  catch(err){$("msg").textContent="Messenger opened. Use Copy order, then paste it in the chat."}
+  $("msg").textContent="Opening Messenger...";
+  var go=function(ok){$("msg").textContent=ok?"Order copied. Paste it in the chat and press send.":"Messenger is opening. Use Copy order first if the message is empty.";setTimeout(openMessenger,400)};
+  try{navigator.clipboard.writeText(t).then(function(){go(true)},function(){go(false)})}
+  catch(err){go(false)}
 });
 render();
 </script>
