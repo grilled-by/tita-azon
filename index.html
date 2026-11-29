@@ -160,7 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 <section class="order" id="order">
   <div class="wrap">
     <h2>Your order</h2>
-    <p class="sub">Tap Add on any menu item, then send your order to us by text or Messenger.</p>
+    <p class="sub">Tap Add on any menu item, then send your order to us by text.</p>
     <div class="ordbox">
       <p id="empty">Nothing added yet. Pick something from the menu above.</p>
       <ul id="lines"></ul>
@@ -170,7 +170,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
       <label>Pickup time<input id="cnote" placeholder="e.g. 6:00 PM"></label>
       <div class="acts">
         <a id="sms" class="btn" href="#order">Send by text</a>
-        <button type="button" id="msgr" class="btn">Send by Messenger</button>
         <button type="button" id="copy" class="btn alt2">Copy order</button>
       </div>
       <p id="msg" role="status"></p>
@@ -208,8 +207,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 <script>
 // Replace with the number that should receive orders.
 var PHONE="+639662358731";
-// Replace with your Messenger group invite link.
-var MESSENGER="https://m.me/j/IczuVeLdF6oQDxZs/?send_source=gc%3Acopy_invite_link_c";
 var DESC={
 "Adidas (paa ng manok)":"Chicken feet, marinated and grilled until the skin is charred and sticky.",
 "Atay":"Chicken liver, grilled soft inside with a smoky edge.",
@@ -315,22 +312,8 @@ $("sms").addEventListener("click",function(e){
 $("copy").addEventListener("click",function(){
   if(!Object.keys(cart).length){$("msg").textContent="Add at least one item first.";return}
   var t=orderText();
-  try{navigator.clipboard.writeText(t).then(function(){$("msg").textContent="Order copied. Paste it in Messenger or a text."},function(){$("msg").textContent="Could not copy. Please use Send by text."})}
+  try{navigator.clipboard.writeText(t).then(function(){$("msg").textContent="Order copied. Paste it in a text message."},function(){$("msg").textContent="Could not copy. Please use Send by text."})}
   catch(err){$("msg").textContent="Could not copy. Please use Send by text."}
-});
-function openMessenger(){
-  var ua=navigator.userAgent,url=MESSENGER;
-  if(/Android/i.test(ua)){
-    window.location.href="intent://"+url.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.facebook.orca;S.browser_fallback_url="+encodeURIComponent(url)+";end";
-  }else{window.location.href=url}
-}
-$("msgr").addEventListener("click",function(){
-  if(!Object.keys(cart).length){$("msg").textContent="Add at least one item first.";return}
-  var t=orderText();
-  $("msg").textContent="Opening Messenger...";
-  var go=function(ok){$("msg").textContent=ok?"Order copied. Paste it in the chat and press send.":"Messenger is opening. Use Copy order first if the message is empty.";setTimeout(openMessenger,400)};
-  try{navigator.clipboard.writeText(t).then(function(){go(true)},function(){go(false)})}
-  catch(err){go(false)}
 });
 render();
 </script>
