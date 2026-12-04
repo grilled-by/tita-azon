@@ -85,6 +85,7 @@ h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:.6rem}
 .board li .tip .pr{font-weight:700}
 .tip strong{display:block;font-family:var(--display);font-weight:400;font-size:1.1rem;color:var(--ember);margin-bottom:.2rem}
 .tip img{display:block;width:calc(100% + 1.8rem);max-width:none;aspect-ratio:4/3;object-fit:cover;margin:-.8rem -.9rem .4rem;background:radial-gradient(ellipse at 50% 60%,rgba(228,83,28,.22),transparent 70%)}
+.tip img:not(.cut){-webkit-mask-image:radial-gradient(ellipse 62% 64% at 50% 50%,#000 42%,transparent 100%);mask-image:radial-gradient(ellipse 62% 64% at 50% 50%,#000 42%,transparent 100%)}
 .tip .pr{display:block;margin-top:.4rem;font-weight:700}
 .board li b:hover+.tip,.board li b:focus+.tip,.tip.show{display:block}
 .order{background:var(--bg)}
@@ -298,7 +299,7 @@ document.querySelectorAll(".board li").forEach(function(li,i){
   li.appendChild(b);
   var nb=li.querySelector("b"),tip=document.createElement("span"),st=document.createElement("strong"),ds=document.createElement("span"),pr=document.createElement("span");
   tip.className="tip";tip.setAttribute("role","tooltip");
-  if(IMG[name]){var im=document.createElement("img");im.src=IMG[name];im.alt="";tip.appendChild(im)}
+  if(IMG[name]){var im=document.createElement("img");im.src=IMG[name];im.alt="";if(IMG[name].indexOf("image/webp")>-1)im.className="cut";tip.appendChild(im)}
   st.textContent=name;ds.textContent=DESC[name]||"";pr.className="pr";pr.textContent=peso(price)+" each";
   tip.appendChild(st);tip.appendChild(ds);tip.appendChild(pr);
   nb.tabIndex=0;nb.after(tip);
