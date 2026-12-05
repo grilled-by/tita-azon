@@ -334,7 +334,8 @@ var sel=document.getElementById('time');
 ['As soon as ready'].concat((function(){var a=[];for(var m=15*60;m<=21.5*60;m+=30){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'PM':'AM',h12=h>12?h-12:h;a.push(h12+':'+(mm<10?'0':'')+mm+' '+ap)}return a})()).forEach(function(t){var o=document.createElement('option');o.textContent=t;sel.appendChild(o)});
 
 function build(){
-  var L=['Totei’s order','Name: '+document.getElementById('name').value.trim(),'Mobile: '+document.getElementById('phone').value.trim(),'Pickup: '+sel.value,''];
+  var D='----------------';
+  var L=['Totei’s',D,'Name: '+document.getElementById('name').value.trim(),'Mobile: '+document.getElementById('phone').value.trim(),'Pickup: '+sel.value,D];
   items().forEach(function(k){L.push(qty[k]+' x '+k+' = '+peso(qty[k]*price[k]))});
   L.push('','Total: '+peso(total()));return L.join('\n');
 }
